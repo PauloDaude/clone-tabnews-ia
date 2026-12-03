@@ -1,4 +1,6 @@
-export const metadata = { title: "Frutas" };
+import "./globals.css";
+
+export const metadata = { title: "Em Construção" };
 
 export default function RootLayout({ children }) {
   return (
