@@ -40,7 +40,7 @@ export default function Home() {
         <div className="icon" aria-hidden="true">
           🚧
         </div>
-        <h1>Em Construção</h1>
+        <h1>Página indisponível</h1>
         <p>
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
