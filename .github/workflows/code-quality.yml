@@ -34,3 +34,7 @@ jobs:
       - name: Prettier
         if: ${{ !cancelled() && steps.eslint.outcome != 'skipped' }}
         run: npm run format:check
+
+      - name: Integration tests
+        if: ${{ !cancelled() && steps.eslint.outcome != 'skipped' }}
+        run: npm test
