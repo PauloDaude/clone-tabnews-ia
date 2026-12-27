@@ -20,6 +20,11 @@ Use sempre as convenções modernas do Next.js: Server Components por padrão, `
 - Antes de adicionar uma dependência, verifique se a plataforma ou o que já está instalado resolve.
 - Mudanças pequenas e focadas, uma preocupação por commit.
 
+## Testes
+
+- Toda rota precisa de um teste e2e que acessa o servidor e o banco de dados de verdade, sem mocks.
+- Os testes ficam em `tests/`. Suba o banco antes com `docker compose up -d --wait`.
+
 ## Idioma
 
 - Conversa e documentação: português do Brasil.
@@ -32,3 +37,5 @@ Os scripts disponíveis estão em `package.json`:
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: servidor de produção
+- `npm test`: build e testes e2e (precisa do banco rodando)
+- `docker compose up -d`: sobe o PostgreSQL local (credenciais em `.env.development`)
