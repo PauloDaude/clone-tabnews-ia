@@ -112,3 +112,7 @@ test("GET /api/v1/status retorna a data atual e os dados do banco", async () => 
     await database.end();
   }
 }, 15_000);
+
+test("GET /api/v1/status responde", async () => {
+  await fetch(`${baseUrl}/api/v1/status`);
+});
