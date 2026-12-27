@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { createRequire } from "node:module";
 import { Client } from "pg";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { databaseConfig } from "../infra/database.js";
 
 // `next start` roda em produção e não lê o .env.development sozinho.
 process.loadEnvFile(".env.development");
@@ -83,9 +84,7 @@ test("uma rota inexistente retorna 404", async () => {
 });
 
 test("GET /api/v1/status retorna a data atual e os dados do banco", async () => {
-  const database = new Client({
-    connectionString: process.env.DATABASE_URL,
-  });
+  const database = new Client(databaseConfig());
   await database.connect();
 
   try {

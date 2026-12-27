@@ -1,6 +1,7 @@
 import { Pool } from "pg";
+import { databaseConfig } from "../../../../infra/database.js";
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool(databaseConfig());
 
 // Sem este listener, uma conexão ociosa que cai derruba o processo.
 pool.on("error", (error) => console.error(error));
