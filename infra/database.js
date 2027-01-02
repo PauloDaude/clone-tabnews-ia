@@ -19,7 +19,3 @@ export function databaseConfig(env = process.env) {
     ssl: !LOCAL_HOSTS.includes(env.POSTGRES_HOST),
   };
 }
-
-export function formatVersion(serverVersion) {
-  return serverVersion.split(/\s/)[0];
-}
