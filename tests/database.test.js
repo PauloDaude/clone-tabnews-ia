@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { databaseConfig } from "../infra/database.js";
+import { databaseConfig, formatVersion } from "../infra/database.js";
 
 const credentials = {
   POSTGRES_HOST: "localhost",
@@ -27,4 +27,9 @@ test("prefere a DATABASE_URL e usa SSL em banco remoto", () => {
     connectionString: url,
     ssl: true,
   });
+});
+
+test("remove o sufixo de build da versão do banco", () => {
+  expect(formatVersion("19.0 (654000a6)")).toBe("19.0");
+  expect(formatVersion("19.0")).toBe("19.0");
 });

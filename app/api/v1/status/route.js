@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import { databaseConfig } from "../../../../infra/database.js";
+import { databaseConfig, formatVersion } from "../../../../infra/database.js";
 
 const pool = new Pool(databaseConfig());
 
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const { rows } = await pool.query(`
     SELECT
-      split_part(current_setting('server_version'), ' ', 1) AS version,
+      current_setting('server_version') AS version,
       current_setting('max_connections')::int AS max_connections,
       (
         SELECT count(*)::int
@@ -22,6 +22,8 @@ export async function GET() {
 
   return Response.json({
     updated_at: new Date().toISOString(),
-    dependencies: { database: rows[0] },
+    dependencies: {
+      database: { ...rows[0], version: formatVersion(rows[0].version) },
+    },
   });
 }
