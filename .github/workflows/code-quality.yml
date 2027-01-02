@@ -35,6 +35,10 @@ jobs:
         if: ${{ !cancelled() && steps.eslint.outcome != 'skipped' }}
         run: npm run format:check
 
+      - name: Start database
+        if: ${{ !cancelled() && steps.eslint.outcome != 'skipped' }}
+        run: docker compose up -d --wait
+
       - name: Integration tests
         if: ${{ !cancelled() && steps.eslint.outcome != 'skipped' }}
         run: npm test

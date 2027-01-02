@@ -1,7 +1,12 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createRequire } from "node:module";
+import { Client } from "pg";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { databaseConfig } from "../infra/database.js";
+
+// `next start` roda em produção e não lê o .env.development sozinho.
+process.loadEnvFile(".env.development");
 
 const require = createRequire(import.meta.url);
 let server;
@@ -77,3 +82,32 @@ test("uma rota inexistente retorna 404", async () => {
   await response.body?.cancel();
   expect(response.status).toBe(404);
 });
+
+test("GET /api/v1/status retorna a data atual e os dados do banco", async () => {
+  const database = new Client(databaseConfig());
+  await database.connect();
+
+  try {
+    const before = Date.now();
+    const response = await fetch(`${baseUrl}/api/v1/status`, {
+      signal: AbortSignal.timeout(10_000),
+    });
+    const body = await response.json();
+    const { rows } = await database.query("SHOW max_connections");
+
+    expect(response.status).toBe(200);
+    expect(Date.parse(body.updated_at)).toBeGreaterThanOrEqual(before);
+    expect(Date.parse(body.updated_at)).toBeLessThanOrEqual(Date.now());
+
+    const status = body.dependencies.database;
+    expect(status.version).toBe("19.0");
+    expect(status.max_connections).toBe(Number(rows[0].max_connections));
+    // pelo menos a conexão deste teste e a do servidor
+    expect(status.opened_connections).toBeGreaterThanOrEqual(2);
+    expect(status.opened_connections).toBeLessThanOrEqual(
+      status.max_connections,
+    );
+  } finally {
+    await database.end();
+  }
+}, 15_000);
