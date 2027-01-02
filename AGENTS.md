@@ -25,6 +25,13 @@ Use sempre as convenções modernas do Next.js: Server Components por padrão, `
 - Toda rota precisa de um teste e2e que acessa o servidor e o banco de dados de verdade, sem mocks.
 - Os testes ficam em `tests/`. Suba o banco antes com `docker compose up -d --wait`.
 
+## Fluxo de trabalho (GitHub Flow)
+
+- A `main` está sempre pronta para deploy; não commite direto nela.
+- Antes de começar, atualize a `main` (`git switch main && git pull --ff-only`) e crie a branch a partir dela.
+- Toda mudança entra por Pull Request, com os checks verdes antes do merge.
+- Depois do merge, apague a branch local e a remota.
+
 ## Idioma
 
 - Conversa e documentação: português do Brasil.
